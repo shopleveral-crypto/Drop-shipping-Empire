@@ -103,8 +103,8 @@ ADS['N1_one_thing'] = dict(bg='wet2.jpg', pos={'45':'center 55%','916':'center'}
 ADS['N2_gadget_friend'] = dict(bg='dash.jpg', pos={'45':'center 55%','916':'center'},
  shade='linear-gradient(180deg,rgba(8,10,14,.92) 0%,rgba(8,10,14,.4) 42%,rgba(8,10,14,0) 60%,rgba(8,10,14,.88) 100%)',
  body=lambda fmt: f'''{WHAT}
-<h1 style="font-size:{84 if fmt=="45" else 92}px">עזוב עוד מחזיק לטלפון.<br><em>זה הגאדג'ט שבאמת<br>צריך ברכב.</em></h1>
-<div class="sub">אחד לך ואחד לחבר – 2 ב-179 ₪.</div>
+<h1>תאונה בלילה.<br>החגורה נתקעה.<br><em>לאן אתה מושיט יד?</em></h1>
+<div class="sub">לכלי שמחכה לך על הדשבורד. אחד לך ואחד לחבר – 2 ב-179 ₪.</div>
 <div class="grow"></div>{bar('2 ב-179 ₪ · משלוח חינם')}''')
 
 ADS['N3_ready'] = dict(bg='night.jpg', pos={'45':'center 70%','916':'center'},
@@ -117,10 +117,11 @@ ADS['N3_ready'] = dict(bg='night.jpg', pos={'45':'center 70%','916':'center'},
 
 # ---------------- Retargeting ----------------
 ADS['R1_bundles'] = dict(bg=None, shade='radial-gradient(120% 80% at 20% 30%,#2A1013 0%,#121417 60%)',
- extra=lambda fmt: '' if fmt=="916" else f'<img class="prod" src="{IMG}studio_cut.png" style="left:110px;bottom:-90px;height:500px;transform:rotate(62deg);transform-origin:center;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))">',
+ extra=lambda fmt: '',
  body=lambda fmt: f'''<div>{WHAT}
-<h1>מנפץ חלונות לכל רכב<br>במשפחה – <em>מ-60 ₪<br>ליחידה.</em></h1></div>
-<div class="tiers" style="margin-top:{50 if fmt=="45" else 110}px">
+<h1>תאונה לא בוחרת<br><em>באיזה רכב אתם<br>נוסעים.</em></h1>
+<div class="sub" style="font-size:36px">שימו אחד בכל רכב במשפחה – מ-60 ₪ ליחידה.</div></div>
+<div class="tiers" style="margin-top:{36 if fmt=="45" else 110}px">
 <div class="t"><b>119 ₪</b><span>יחידה אחת</span></div>
 <div class="t hi"><b>179 ₪</b><span>2 יחידות</span><small>89.5 ₪ ליחידה</small></div>
 <div class="t"><b>229 ₪</b><span>3 יחידות</span><small>כ-76 ₪ ליחידה</small></div>
@@ -132,7 +133,7 @@ ADS['R1_bundles'] = dict(bg=None, shade='radial-gradient(120% 80% at 20% 30%,#2A
 ADS['R2_how_it_works'] = dict(bg='wet.jpg', pos={'45':'70% center','916':'70% center'},
  shade='linear-gradient(90deg,rgba(10,12,16,0) 0%,rgba(10,12,16,.55) 35%,rgba(10,12,16,.95) 62%)',
  body=lambda fmt: f'''<div style="max-width:660px">
-<h1 style="font-size:{82 if fmt=="45" else 90}px">יש לך פטיש חירום בתא הכפפות?<br><em>חגור, לא תגיע אליו.</em></h1>
+<h1 style="font-size:{86 if fmt=="45" else 94}px">ברגע של תאונה<br><em>אין זמן לחפש<br>בתא הכפפות.</em></h1>
 <div class="feat">
 {f('pin','על הדשבורד','ליד היד, גם כשאתה חגור')}
 {f('bolt','בלי להניף','קפיץ טעון – לוחצים והחלון נשבר')}
