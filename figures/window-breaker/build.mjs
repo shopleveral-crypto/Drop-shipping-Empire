@@ -388,7 +388,7 @@ const svg = k.figureSvg({
   width: WIDTH,
   height: HEIGHT,
   label:
-    "A cutaway of a spring-loaded car window breaker held upright in a press stand over a sample of tempered car-door glass. Pressing the tip against the glass pushes the plunger up into the tube and compresses the main spring above a steel slug. At the end of the travel the slug slips off the pin and the spring fires it onto the plunger, the carbide tip hits a point on the glass, and the glass breaks into small pieces.",
+    "חתך של מנפץ חלונות לרכב עם קפיץ, מוחזק זקוף במתקן לחיצה מעל דוגמה של זכוכית מחוסמת מדלת רכב. לחיצת הקצה על הזכוכית דוחפת את הבוכנה פנימה לתוך הצינור ודורכת את הקפיץ הראשי שמעל משקולת פלדה. בסוף המהלך המשקולת מחליקה מהפין, הקפיץ יורה אותה על הבוכנה, קצה הקרביד פוגע בנקודה אחת בזכוכית, והזכוכית מתפרקת לחתיכות קטנות.",
   body: [
     plate(),
     column(),
@@ -455,9 +455,9 @@ function draw() {
   cracksEl.setAttribute("opacity", crack.toFixed(3));
   const mm = (t / 2).toFixed(1);
   let text;
-  if (released) text = "fired · slug hits the tip · glass breaks";
-  else if (push < LIFT - 0.05) text = "lowering · tip " + ((LIFT - push) / 2).toFixed(1) + " mm above the glass";
-  else text = "pressing · spring travel " + mm + " / " + (TRAVEL / 2).toFixed(1) + " mm";
+  if (released) text = "שוחרר · המשקולת פוגעת בקצה · הזכוכית נשברת";
+  else if (push < LIFT - 0.05) text = "יורד · הקצה " + ((LIFT - push) / 2).toFixed(1) + " מ״מ מעל הזכוכית";
+  else text = "נלחץ · הקפיץ נדרך " + mm + " מתוך " + (TRAVEL / 2).toFixed(1) + " מ״מ";
   if (readout.textContent !== text) readout.textContent = text;
   stage.setAttribute("aria-valuenow", String(Math.round(push)));
   stage.setAttribute("aria-valuetext", text);
@@ -513,20 +513,20 @@ draw();
 `;
 
 const plateBody = k.plateHtml({
-  fig: "Fig 1",
-  title: "Spring-loaded window breaker",
-  hint: "Move down over it to press",
-  readout: "lowering · tip 17.0 mm above the glass",
+  fig: "איור 1",
+  title: "מנפץ חלונות עם קפיץ",
+  hint: "הזיזו את העכבר למטה כדי ללחוץ",
+  readout: "יורד · הקצה 17.0 מ״מ מעל הזכוכית",
   keys: [
-    { mark: "lit", label: "Carbide tip and the cracks it starts" },
-    { mark: "raised", label: "Plunger, pin and steel slug inside the 17 × 92 mm tube" },
-    { mark: "dim", label: "Rubber suction cup, 31 mm, for mounting on a window or dash" },
+    { mark: "lit", label: "קצה הקרביד והסדקים שהוא יוצר" },
+    { mark: "raised", label: "בוכנה, פין ומשקולת פלדה בתוך צינור של 17 על 92 מ״מ" },
+    { mark: "dim", label: "כוס יניקה מגומי, 31 מ״מ, להצמדה לחלון או ללוח המחוונים" },
   ],
   caption:
-    "Pressing the tip against the glass pushes the plunger up into the tube and loads the main spring above a steel slug. After about 5 mm of travel the slug slips off the pin, the spring fires it onto the plunger, and the whole blow lands on one tiny carbide point. Tempered side glass is under stress, so one point breaks the whole pane into small pieces. No swing is needed, so it works in a tight space. The travel and parts inside are drawn to show how it works, not measured from this unit; windscreens are laminated and won't break this way.",
-  body: `<div class="iso-stage" tabindex="0" role="slider" aria-label="Window breaker: arrow keys press it down onto the glass" aria-valuemin="0" aria-valuemax="${LIFT + TRAVEL}" aria-valuenow="0">${svg}</div>`,
+    "לוחצים את הקצה על הזכוכית, והבוכנה נדחפת לתוך הצינור ודורכת את הקפיץ הראשי שמעל משקולת פלדה. אחרי כ-5 מ״מ של מהלך המשקולת מחליקה מהפין, הקפיץ יורה אותה על הבוכנה, וכל המכה מתרכזת בנקודת קרביד זעירה אחת. זכוכית צד מחוסמת נמצאת במתח פנימי, ולכן פגיעה בנקודה אחת מפרקת את כל החלון לחתיכות קטנות. אין צורך להניף את היד, כך שזה עובד גם במקום צפוף. המהלך והחלקים הפנימיים מצוירים כדי להמחיש את אופן הפעולה ולא נמדדו מהמוצר עצמו. השמשה הקדמית עשויה זכוכית רבודה ולא תישבר כך.",
+  body: `<div class="iso-stage" tabindex="0" role="slider" aria-label="מנפץ חלונות: מקשי החצים לוחצים אותו אל הזכוכית" aria-valuemin="0" aria-valuemax="${LIFT + TRAVEL}" aria-valuenow="0">${svg}</div>`,
 });
 
 const name = theme === "light" ? "window-breaker-light.html" : "window-breaker.html";
-writeFileSync(join(HERE, name), k.pageHtml({ title: "Spring-loaded window breaker", theme, body: plateBody, script: kitScript() + live }));
+writeFileSync(join(HERE, name), k.pageHtml({ title: "מנפץ חלונות עם קפיץ", theme, body: plateBody, script: kitScript() + live }).replace('<html lang="en">', '<html lang="he" dir="rtl">').replace("</head>", "<style>[dir=rtl] .iso *{letter-spacing:0!important}</style></head>"));
 console.log("wrote", name);
