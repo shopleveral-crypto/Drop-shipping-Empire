@@ -5,7 +5,7 @@ RED = '#E11D2E'
 
 ICON = {
  'glass': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3z"/><path d="M12 12 7 3M12 12l9-3M12 12l-4 9M12 12l9 7M12 12 3 10"/></svg>',
- 'cut': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>',
+ 'cut': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17H7A5 5 0 0 1 7 7h2M15 7h2a5 5 0 0 1 4 8M8 12h3M2 2l20 20"/></svg>',
  'pin': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5M9 3h6l-1 7 3 3v2H7v-2l3-3z"/></svg>',
  'bolt': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>',
  'lock': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
@@ -81,7 +81,7 @@ def cut(fmt, left45, bot45, h45, left916, bot916, h916, rot=-14, extra=''):
     l, b, h = (left45, bot45 + 95, h45 - 110) if fmt == '45' else (left916, bot916 + 110, h916 - 120)
     return f'<img class="prod" src="{IMG}studio_cut.png" style="left:{l}px;bottom:{b}px;height:{h}px;transform:rotate({rot}deg);filter:drop-shadow(0 30px 40px rgba(0,0,0,.7));{extra}">'
 
-WHAT = '<div class="what"><b>LEVERAL Escape</b> · שובר חלון + חותך חגורות לרכב</div>'
+WHAT = '<div class="what"><b>LEVERAL Escape</b> · שובר חלון + מנתק חגורות לרכב</div>'
 NAME = 'LEVERAL Escape'
 
 ADS['M1_parents'] = dict(bg='kid_2.jpg', pos={'45':'center 60%','916':'center'},
@@ -89,7 +89,7 @@ ADS['M1_parents'] = dict(bg='kid_2.jpg', pos={'45':'center 60%','916':'center'},
  extra=lambda fmt: cut(fmt, 50, 120, 640, 60, 400, 760),
  body=lambda fmt: f'''{WHAT}
 <h1>החגורה של הילד<br>נתקעה ברכב.<br><em>מה עושים?</em></h1>
-<div class="sub">חותכים אותה בתנועה אחת – עם הכלי שמחכה לכם על הדשבורד.</div>
+<div class="sub">מנתקים אותה בתנועה אחת – עם הכלי שמחכה לכם על הדשבורד.</div>
 <div class="grow"></div>{bar(NAME, 'לגלות איך')}''')
 
 ADS['M2_home'] = dict(bg='dashday.jpg', pos={'45':'center 70%','916':'center'},
@@ -97,7 +97,7 @@ ADS['M2_home'] = dict(bg='dashday.jpg', pos={'45':'center 70%','916':'center'},
  extra=lambda fmt: cut(fmt, 40, 110, 640, 50, 400, 760, rot=-20),
  body=lambda fmt: f'''{WHAT}
 <h1>הכלי הקטן<br>שכל הורה <em>צריך<br>ברכב.</em></h1>
-<div class="sub">שובר את החלון וחותך את החגורה – כדי שתוכלו להוציא את כולם.</div>
+<div class="sub">שובר את החלון ומנתק את החגורה – כדי שתוכלו להוציא את כולם.</div>
 <div class="grow"></div>{bar(NAME, 'לפרטים באתר')}''')
 
 ADS['M3_family_car'] = dict(bg=None, light=True,
@@ -106,7 +106,7 @@ ADS['M3_family_car'] = dict(bg=None, light=True,
  body=lambda fmt: f'''<h1 style="color:#121417;font-size:{84 if fmt=="45" else 92}px">3 סיבות שכל<br>רכב משפחתי<br>צריך <em>מנפץ<br>חלונות</em></h1>
 <div class="feat" style="max-width:560px">
 {f('glass','הדלת לא נפתחת?','שוברים את חלון הצד ויוצאים')}
-{f('cut','החגורה נתקעה?','חותכים אותה בתנועה אחת')}
+{f('cut','החגורה נתקעה?','מנתקים אותה בתנועה אחת')}
 {f('pin','תמיד ליד היד','נצמד לדשבורד, לא בתא הכפפות')}
 </div><div class="grow"></div>{bar(NAME, 'לפרטים באתר')}''')
 
@@ -115,14 +115,14 @@ ADS['N1_one_thing'] = dict(bg='wet2.jpg', pos={'45':'center 55%','916':'center'}
  shade='linear-gradient(180deg,rgba(8,12,22,.9) 0%,rgba(8,12,22,.3) 40%,rgba(8,12,22,0) 60%,rgba(8,12,22,.85) 100%)',
  body=lambda fmt: f'''{WHAT}
 <h1>נתקעת ברכב<br>אחרי תאונה?<br><em>ככה יוצאים.</em></h1>
-<div class="sub">שובר חלון וחותך חגורה – בכלי אחד שנצמד לדשבורד.</div>
+<div class="sub">שובר חלון ומנתק חגורה – בכלי אחד שנצמד לדשבורד.</div>
 <div class="grow"></div>{bar(NAME, 'לגלות איך')}''')
 
 ADS['N2_gadget_friend'] = dict(bg='dash.jpg', pos={'45':'center 55%','916':'center'},
  shade='linear-gradient(180deg,rgba(8,10,14,.92) 0%,rgba(8,10,14,.4) 42%,rgba(8,10,14,0) 60%,rgba(8,10,14,.88) 100%)',
  body=lambda fmt: f'''{WHAT}
 <h1>תאונה בלילה.<br>החגורה נתקעה.<br><em>לאן אתה מושיט יד?</em></h1>
-<div class="sub">לכלי שמחכה לך על הדשבורד – שובר את החלון וחותך את החגורה.</div>
+<div class="sub">לכלי שמחכה לך על הדשבורד – שובר את החלון ומנתק את החגורה.</div>
 <div class="grow"></div>{bar(NAME, 'לפרטים באתר')}''')
 
 ADS['N3_ready'] = dict(bg='night.jpg', pos={'45':'center 70%','916':'center'},
@@ -130,7 +130,7 @@ ADS['N3_ready'] = dict(bg='night.jpg', pos={'45':'center 70%','916':'center'},
  extra=lambda fmt: cut(fmt, 50, 120, 620, 60, 400, 740),
  body=lambda fmt: f'''{WHAT}
 <h1>הדלת לא נפתחת.<br><em>איך יוצאים מהרכב?</em></h1>
-<div class="sub">לוחצים על החלון – הוא נשבר. חותכים את החגורה – ויוצאים.</div>
+<div class="sub">לוחצים על החלון – הוא נשבר. מנתקים את החגורה – ויוצאים.</div>
 <div class="grow"></div>{bar(NAME, 'לגלות איך')}''')
 
 # ---------------- Retargeting ----------------
@@ -139,7 +139,7 @@ ADS['R1_bundles'] = dict(bg=None, shade='radial-gradient(110% 70% at 30% 75%,#3A
    (90,150,470,90,400,600,-22),(320,135,500,340,385,640,-4),(560,150,470,600,400,600,14)]),
  body=lambda fmt: f'''{WHAT}
 <h1>ומה עם שאר<br><em>הרכבים במשפחה?</em></h1>
-<div class="sub">כלי חילוץ קטן שנצמד לדשבורד: שובר את חלון הצד וחותך את החגורה. כדאי שיהיה אחד בכל רכב – יש חבילות משפחתיות באתר.</div>
+<div class="sub">כלי חילוץ קטן שנצמד לדשבורד: שובר את חלון הצד ומנתק את החגורה. כדאי שיהיה אחד בכל רכב – יש חבילות משפחתיות באתר.</div>
 <div class="grow"></div>{bar(NAME, 'לבחירת חבילה')}''')
 
 ADS['R2_how_it_works'] = dict(bg=None, shade='radial-gradient(90% 60% at 20% 70%,#3A1216 0%,#121417 65%)',
@@ -149,7 +149,7 @@ ADS['R2_how_it_works'] = dict(bg=None, shade='radial-gradient(90% 60% at 20% 70%
 <div class="feat">
 {f('pin','על הדשבורד','ליד היד, גם כשאתה חגור')}
 {f('bolt','בלי להניף','קפיץ טעון – לוחצים והחלון נשבר')}
-{f('cut','חותך חגורה נסתר','הלהב לא חשוף לידיים')}
+{f('cut','מנתק חגורה מובנה','מוגן, לא חשוף לידיים')}
 </div></div>
 <div class="grow"></div>{bar(NAME, 'לפרטים באתר')}''')
 
@@ -164,7 +164,7 @@ def page(name, ad, fmt):
     extra = ad['extra'](fmt) if 'extra' in ad else ''
     body = ad['body'](fmt)
     if 'class="feat"' not in body:
-        strip = '<div class="strip">' + ''.join(f'<span>{ICON[i]}{t}</span>' for i, t in [('glass','שובר חלון צד'),('cut','חותך חגורה'),('pin','נצמד לדשבורד')]) + '</div>'
+        strip = '<div class="strip">' + ''.join(f'<span>{ICON[i]}{t}</span>' for i, t in [('glass','שובר חלון צד'),('cut','מנתק חגורה'),('pin','נצמד לדשבורד')]) + '</div>'
         body = body.replace('<div class="grow"></div>', strip + '<div class="grow"></div>', 1)
     cls = 'light' if ad.get('light') else 'dark'
     logo = 'leveral-logo.png'
