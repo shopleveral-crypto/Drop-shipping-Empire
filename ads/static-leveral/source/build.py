@@ -27,7 +27,7 @@ h1 .w{color:#fff;background:%(red)s;padding:0 14px;border-radius:12px;box-decora
 .bar{display:flex;align-items:center;justify-content:space-between;gap:24px}
 .logo{height:52px}
 .cta{background:%(red)s;color:#fff;font-weight:900;font-size:40px;padding:20px 40px;border-radius:18px;box-shadow:0 10px 30px rgba(225,29,46,.45);white-space:nowrap}
-.price{font-weight:800;font-size:34px;color:#fff;background:rgba(18,20,23,.78);padding:14px 24px;border-radius:16px;border:2px solid rgba(255,255,255,.18)}
+.price{font-weight:900;letter-spacing:.5px;font-size:34px;color:#fff;background:rgba(18,20,23,.78);padding:14px 24px;border-radius:16px;border:2px solid rgba(255,255,255,.18)}
 .feat{display:flex;flex-direction:column;gap:22px;margin-top:34px}
 .f{display:flex;align-items:center;gap:22px;font-weight:800;font-size:42px;line-height:1.15}
 .f i{flex:none;width:84px;height:84px;border-radius:22px;background:%(red)s;display:grid;place-items:center;color:#fff}
@@ -48,7 +48,8 @@ h1 .w{color:#fff;background:%(red)s;padding:0 14px;border-radius:12px;box-decora
 .note{display:flex;align-items:center;gap:14px;font-weight:700;font-size:34px;margin-top:26px;color:#E6E8EB}
 .note svg{width:40px;height:40px;color:%(red)s}
 .prod{position:absolute}
-.what{align-self:flex-start;display:inline-block;background:#fff;color:#121417;font-weight:900;font-size:36px;padding:10px 24px;border-radius:14px;margin-bottom:28px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.what{align-self:flex-start;display:inline-block;background:#fff;color:#121417;font-weight:700;font-size:34px;padding:10px 24px;border-radius:14px;margin-bottom:28px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.what b{font-weight:900;color:%(red)s}
 .light .what{background:#121417;color:#fff}
 """
 
@@ -62,84 +63,81 @@ def bar(price, cta='לפרטים והזמנה', logo='leveral-logo.png'):
 ADS = {}
 
 # ---------------- Michal ----------------
-def cut(fmt, left45, bot45, h45, left916, bot916, h916, rot=-14):
+def cut(fmt, left45, bot45, h45, left916, bot916, h916, rot=-14, extra=''):
     l, b, h = (left45, bot45, h45) if fmt == '45' else (left916, bot916, h916)
-    return f'<img class="prod" src="{IMG}studio_cut.png" style="left:{l}px;bottom:{b}px;height:{h}px;transform:rotate({rot}deg);filter:drop-shadow(0 30px 40px rgba(0,0,0,.65))">'
+    return f'<img class="prod" src="{IMG}studio_cut.png" style="left:{l}px;bottom:{b}px;height:{h}px;transform:rotate({rot}deg);filter:drop-shadow(0 30px 40px rgba(0,0,0,.7));{extra}">'
 
-WHAT = '<div class="what">שובר חלון + חותך חגורות לרכב</div>'
+WHAT = '<div class="what"><b>LEVERAL Escape</b> · שובר חלון + חותך חגורות לרכב</div>'
+NAME = 'LEVERAL Escape'
 
 ADS['M1_parents'] = dict(bg='kid_2.jpg', pos={'45':'center 60%','916':'center'},
- shade='linear-gradient(180deg,rgba(10,11,13,.94) 0%,rgba(10,11,13,.6) 45%,rgba(10,11,13,.1) 66%,rgba(10,11,13,.8) 100%)',
- extra=lambda fmt: cut(fmt, 60, 150, 560, 70, 430, 640),
+ shade='linear-gradient(180deg,rgba(10,11,13,.94) 0%,rgba(10,11,13,.6) 45%,rgba(10,11,13,.15) 66%,rgba(10,11,13,.85) 100%)',
+ extra=lambda fmt: cut(fmt, 50, 120, 640, 60, 400, 760),
  body=lambda fmt: f'''{WHAT}
 <h1>החגורה של הילד<br>נתקעה ברכב.<br><em>מה עושים?</em></h1>
 <div class="sub">חותכים אותה בתנועה אחת – עם הכלי שמחכה לכם על הדשבורד.</div>
-<div class="grow"></div>{bar('119 ₪ · משלוח חינם')}''')
+<div class="grow"></div>{bar(NAME, 'לגלות איך')}''')
 
 ADS['M2_home'] = dict(bg='dashday.jpg', pos={'45':'center 70%','916':'center'},
- shade='linear-gradient(180deg,rgba(10,11,13,.92) 0%,rgba(10,11,13,.45) 42%,rgba(10,11,13,0) 60%,rgba(10,11,13,.8) 100%)',
+ shade='linear-gradient(180deg,rgba(10,11,13,.92) 0%,rgba(10,11,13,.5) 42%,rgba(10,11,13,.1) 60%,rgba(10,11,13,.85) 100%)',
+ extra=lambda fmt: cut(fmt, 40, 110, 640, 50, 400, 760, rot=-20),
  body=lambda fmt: f'''{WHAT}
 <h1>הכלי הקטן<br>שכל הורה <em>צריך<br>ברכב.</em></h1>
 <div class="sub">שובר את החלון וחותך את החגורה – כדי שתוכלו להוציא את כולם.</div>
-<div class="grow"></div>{bar('2 ב-179 ₪ · משלוח חינם')}''')
+<div class="grow"></div>{bar(NAME, 'לפרטים באתר')}''')
 
 ADS['M3_family_car'] = dict(bg=None, light=True,
  shade='linear-gradient(160deg,#FFFFFF 0%,#F1F2F4 60%,#E4E6EA 100%)',
- extra=lambda fmt: f'<img class="prod" src="{IMG}studio_cut.png" style="left:{-10 if fmt=="45" else 0}px;bottom:{110 if fmt=="45" else 400}px;height:{960 if fmt=="45" else 1120}px">',
+ extra=lambda fmt: f'<img class="prod" src="{IMG}studio_cut.png" style="left:{-10 if fmt=="45" else 0}px;bottom:{110 if fmt=="45" else 400}px;height:{980 if fmt=="45" else 1140}px">',
  body=lambda fmt: f'''<h1 style="color:#121417;font-size:{84 if fmt=="45" else 92}px">3 סיבות שכל<br>רכב משפחתי<br>צריך <em>מנפץ<br>חלונות</em></h1>
 <div class="feat" style="max-width:560px">
 {f('glass','הדלת לא נפתחת?','שוברים את חלון הצד ויוצאים')}
 {f('cut','החגורה נתקעה?','חותכים אותה בתנועה אחת')}
 {f('pin','תמיד ליד היד','נצמד לדשבורד, לא בתא הכפפות')}
-</div><div class="grow"></div>{bar('119 ₪ · משלוח חינם')}''')
+</div><div class="grow"></div>{bar(NAME, 'לפרטים באתר')}''')
 
 # ---------------- Broad / Noam ----------------
 ADS['N1_one_thing'] = dict(bg='wet2.jpg', pos={'45':'center 55%','916':'center'},
- shade='linear-gradient(180deg,rgba(8,12,22,.88) 0%,rgba(8,12,22,.25) 40%,rgba(8,12,22,0) 60%,rgba(8,12,22,.85) 100%)',
- body=lambda fmt: f'''<h1>מנפץ חלונות לרכב.<br><em>בגודל של טוש.</em></h1>
-<div class="sub">שובר חלון צד, חותך חגורה ונצמד לדשבורד.<br>עולה פחות ממילוי דלק.</div>
-<div class="grow"></div>{bar('119 ₪ · משלוח חינם', 'לפרטים')}''')
+ shade='linear-gradient(180deg,rgba(8,12,22,.9) 0%,rgba(8,12,22,.3) 40%,rgba(8,12,22,0) 60%,rgba(8,12,22,.85) 100%)',
+ body=lambda fmt: f'''{WHAT}
+<h1>נתקעת ברכב<br>אחרי תאונה?<br><em>ככה יוצאים.</em></h1>
+<div class="sub">שובר חלון וחותך חגורה – בכלי אחד שנצמד לדשבורד.</div>
+<div class="grow"></div>{bar(NAME, 'לגלות איך')}''')
 
 ADS['N2_gadget_friend'] = dict(bg='dash.jpg', pos={'45':'center 55%','916':'center'},
  shade='linear-gradient(180deg,rgba(8,10,14,.92) 0%,rgba(8,10,14,.4) 42%,rgba(8,10,14,0) 60%,rgba(8,10,14,.88) 100%)',
  body=lambda fmt: f'''{WHAT}
 <h1>תאונה בלילה.<br>החגורה נתקעה.<br><em>לאן אתה מושיט יד?</em></h1>
-<div class="sub">לכלי שמחכה לך על הדשבורד. אחד לך ואחד לחבר – 2 ב-179 ₪.</div>
-<div class="grow"></div>{bar('2 ב-179 ₪ · משלוח חינם')}''')
+<div class="sub">לכלי שמחכה לך על הדשבורד – שובר את החלון וחותך את החגורה.</div>
+<div class="grow"></div>{bar(NAME, 'לפרטים באתר')}''')
 
 ADS['N3_ready'] = dict(bg='night.jpg', pos={'45':'center 70%','916':'center'},
- shade='linear-gradient(180deg,rgba(8,10,14,.94) 0%,rgba(8,10,14,.5) 42%,rgba(8,10,14,.05) 60%,rgba(8,10,14,.85) 100%)',
- extra=lambda fmt: cut(fmt, 70, 150, 520, 80, 430, 620),
+ shade='linear-gradient(180deg,rgba(8,10,14,.94) 0%,rgba(8,10,14,.5) 42%,rgba(8,10,14,.1) 60%,rgba(8,10,14,.88) 100%)',
+ extra=lambda fmt: cut(fmt, 50, 120, 620, 60, 400, 740),
  body=lambda fmt: f'''{WHAT}
 <h1>הדלת לא נפתחת.<br><em>איך יוצאים מהרכב?</em></h1>
 <div class="sub">לוחצים על החלון – הוא נשבר. חותכים את החגורה – ויוצאים.</div>
-<div class="grow"></div>{bar('119 ₪ · משלוח חינם')}''')
+<div class="grow"></div>{bar(NAME, 'לגלות איך')}''')
 
 # ---------------- Retargeting ----------------
-ADS['R1_bundles'] = dict(bg=None, shade='radial-gradient(120% 80% at 20% 30%,#2A1013 0%,#121417 60%)',
- extra=lambda fmt: '',
- body=lambda fmt: f'''<div>{WHAT}
-<h1>תאונה לא בוחרת<br><em>באיזה רכב אתם<br>נוסעים.</em></h1>
-<div class="sub" style="font-size:36px">שימו אחד בכל רכב במשפחה – מ-60 ₪ ליחידה.</div></div>
-<div class="tiers" style="margin-top:{36 if fmt=="45" else 110}px">
-<div class="t"><b>119 ₪</b><span>יחידה אחת</span></div>
-<div class="t hi"><b>179 ₪</b><span>2 יחידות</span><small>89.5 ₪ ליחידה</small></div>
-<div class="t"><b>229 ₪</b><span>3 יחידות</span><small>כ-76 ₪ ליחידה</small></div>
-<div class="t"><b>299 ₪</b><span>5 יחידות</span><small>כ-60 ₪ ליחידה</small></div>
-</div>
-<div class="note">{ICON['truck']} משלוח חינם לכל הארץ</div>
-<div class="grow"></div>{bar('', 'לבחירת חבילה')}''')
+ADS['R1_bundles'] = dict(bg=None, shade='radial-gradient(110% 70% at 30% 75%,#3A1216 0%,#121417 62%)',
+ extra=lambda fmt: ''.join(cut(fmt, l45, b45, h45, l9, b9, h9, rot=r) for (l45,b45,h45,l9,b9,h9,r) in [
+   (60,150,560,80,420,680,-22),(300,130,600,330,400,730,-4),(560,150,560,600,420,680,14)]),
+ body=lambda fmt: f'''{WHAT}
+<h1>ומה עם שאר<br><em>הרכבים במשפחה?</em></h1>
+<div class="sub">יש חבילות לכל רכב בבית – בדקו באתר.</div>
+<div class="grow"></div>{bar(NAME, 'לבחירת חבילה')}''')
 
-ADS['R2_how_it_works'] = dict(bg='wet.jpg', pos={'45':'70% center','916':'70% center'},
- shade='linear-gradient(90deg,rgba(10,12,16,0) 0%,rgba(10,12,16,.55) 35%,rgba(10,12,16,.95) 62%)',
- body=lambda fmt: f'''<div style="max-width:660px">
+ADS['R2_how_it_works'] = dict(bg=None, shade='radial-gradient(90% 60% at 20% 70%,#3A1216 0%,#121417 65%)',
+ extra=lambda fmt: cut(fmt, 40, 130, 760, 50, 420, 860, rot=-10),
+ body=lambda fmt: f'''{WHAT}<div style="max-width:660px">
 <h1 style="font-size:{86 if fmt=="45" else 94}px">ברגע של תאונה<br><em>אין זמן לחפש<br>בתא הכפפות.</em></h1>
 <div class="feat">
 {f('pin','על הדשבורד','ליד היד, גם כשאתה חגור')}
 {f('bolt','בלי להניף','קפיץ טעון – לוחצים והחלון נשבר')}
 {f('cut','חותך חגורה נסתר','הלהב לא חשוף לידיים')}
 </div></div>
-<div class="grow"></div>{bar('119 ₪ · משלוח חינם')}''')
+<div class="grow"></div>{bar(NAME, 'לפרטים באתר')}''')
 
 
 FMT = {'45': (1350, 70, 70, 96), '916': (1920, 250, 330, 104)}
