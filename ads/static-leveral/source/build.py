@@ -8,6 +8,8 @@ ICON = {
  'cut': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>',
  'pin': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5M9 3h6l-1 7 3 3v2H7v-2l3-3z"/></svg>',
  'bolt': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>',
+ 'lock': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+ 'chat': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',
  'truck': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>',
 }
 
@@ -48,6 +50,13 @@ h1 .w{color:#fff;background:%(red)s;padding:0 14px;border-radius:12px;box-decora
 .note{display:flex;align-items:center;gap:14px;font-weight:700;font-size:34px;margin-top:26px;color:#E6E8EB}
 .note svg{width:40px;height:40px;color:%(red)s}
 .prod{position:absolute}
+.trust{display:flex;align-items:stretch;justify-content:space-between;margin-bottom:22px;background:rgba(14,15,18,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1.5px solid rgba(255,255,255,.14);border-radius:20px;padding:16px 10px}
+.trust div{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:27px;color:#F2F3F5;white-space:nowrap}
+.trust div+div{border-right:1.5px solid rgba(255,255,255,.16)}
+.trust svg{width:31px;height:31px;color:%(red)s;flex:none}
+.light .trust{background:rgba(255,255,255,.85);border-color:rgba(18,20,23,.12)}
+.light .trust div{color:#121417}
+.light .trust div+div{border-right-color:rgba(18,20,23,.14)}
 .strip{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
 .strip span{display:flex;align-items:center;gap:12px;background:rgba(18,20,23,.82);border:2px solid rgba(255,255,255,.16);border-radius:16px;padding:12px 20px;font-weight:800;font-size:32px;color:#fff}
 .strip svg{width:36px;height:36px;color:%(red)s}
@@ -61,13 +70,14 @@ def f(icon, t, s=''):
 
 def bar(price, cta='לפרטים והזמנה', logo='leveral-logo.png'):
     p = f'<div class="price">{price}</div>' if price else ''
-    return f'<div class="bar"><div class="cta">{cta} ←</div>{p}</div>'
+    t = '<div class="trust">' + ''.join(f'<div>{ICON[i]}{x}</div>' for i, x in [('truck','משלוח חינם לכל הארץ'),('lock','תשלום מאובטח'),('chat','שירות לקוחות בעברית')]) + '</div>'
+    return f'{t}<div class="bar"><div class="cta">{cta} ←</div>{p}</div>'
 
 ADS = {}
 
 # ---------------- Michal ----------------
 def cut(fmt, left45, bot45, h45, left916, bot916, h916, rot=-14, extra=''):
-    l, b, h = (left45, bot45, h45) if fmt == '45' else (left916, bot916, h916)
+    l, b, h = (left45, bot45 + 95, h45 - 110) if fmt == '45' else (left916, bot916 + 110, h916 - 120)
     return f'<img class="prod" src="{IMG}studio_cut.png" style="left:{l}px;bottom:{b}px;height:{h}px;transform:rotate({rot}deg);filter:drop-shadow(0 30px 40px rgba(0,0,0,.7));{extra}">'
 
 WHAT = '<div class="what"><b>LEVERAL Escape</b> · שובר חלון + חותך חגורות לרכב</div>'
@@ -91,7 +101,7 @@ ADS['M2_home'] = dict(bg='dashday.jpg', pos={'45':'center 70%','916':'center'},
 
 ADS['M3_family_car'] = dict(bg=None, light=True,
  shade='linear-gradient(160deg,#FFFFFF 0%,#F1F2F4 60%,#E4E6EA 100%)',
- extra=lambda fmt: f'<img class="prod" src="{IMG}studio_cut.png" style="left:{-10 if fmt=="45" else 0}px;bottom:{110 if fmt=="45" else 400}px;height:{980 if fmt=="45" else 1140}px">',
+ extra=lambda fmt: f'<img class="prod" src="{IMG}studio_cut.png" style="left:{-10 if fmt=="45" else 0}px;bottom:{205 if fmt=="45" else 510}px;height:{900 if fmt=="45" else 1060}px">',
  body=lambda fmt: f'''<h1 style="color:#121417;font-size:{84 if fmt=="45" else 92}px">3 סיבות שכל<br>רכב משפחתי<br>צריך <em>מנפץ<br>חלונות</em></h1>
 <div class="feat" style="max-width:560px">
 {f('glass','הדלת לא נפתחת?','שוברים את חלון הצד ויוצאים')}
