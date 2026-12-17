@@ -360,7 +360,12 @@ function cap() {
   out.push(S(G.solidOf([[0, R], [CAP_H - 2, R], [CAP_H, R - 2, 1]], F, P), { tone: "mid", crease: "none" }));
   out.push(L(G.arcOf(F, 0.01, R, P), { tone: "lo" }));
   out.push(L(G.ribsOf(F, 2, CAP_H - 3, R, 48, P, { seams: true }), { tone: "lo" }));
-  // belt-cutter tab: a flat tab with a slot; the blade sits inside the slot
+  return out.join("");
+}
+
+function tab() {
+  const out = [];
+  // belt-cutter tab (black plastic): a flat tab with a slot; the blade sits inside the slot
   const tab = { x: -3, y: -11, w: 6, d: 22, r: 3 };
   out.push(S(k.slabOf(tab, Z(TOP), TAB_H, P, 6, 0.4), { tone: "lo" }));
   const slot = { x: -3, y: -3, w: 6, d: 6, r: 2.5 };
@@ -396,9 +401,9 @@ const svg = k.figureSvg({
     `<g data-part="cracks" opacity="0">${L(cracks(), { tone: "lit" })}</g>`,
     `<g data-part="body">`,
     g("plunger-low", plungerLow()),
-    nose(),
+    `<g class="wb-skin">${nose()}</g>`,
     suctionCup(),
-    backShell(),
+    `<g class="wb-skin">${backShell()}</g>`,
     `<path data-part="reset-back" class="iso-line" data-tone="lo" d="${s0.reset.back}"/>`,
     g("plunger-high", plungerHigh()),
     `<path data-part="reset-front" class="iso-line" data-tone="mid" d="${s0.reset.front}"/>`,
@@ -407,9 +412,10 @@ const svg = k.figureSvg({
     `<path data-part="main-front" class="iso-line" data-tone="mid" d="${s0.main.front}"/>`,
     head(),
     collarBack(),
-    upperTube(),
+    `<g class="wb-skin">${upperTube()}</g>`,
     collarFront(),
-    cap(),
+    `<g class="wb-skin">${cap()}</g>`,
+    tab(),
     `</g>`,
   ],
 });
@@ -512,6 +518,44 @@ stage.addEventListener("keydown", (event) => {
 draw();
 `;
 
+const FINISHES = [
+  { id: "black", name: "שחור" },
+  { id: "red", name: "אדום" },
+];
+const SWATCHES = FINISHES.map((f, i) => `<button type="button" role="radio" class="wb-swatch" data-finish="${f.id}" aria-checked="${i === 0}" aria-label="${f.name}"><span></span>${f.name}</button>`).join("");
+// Anodised finishes: each re-inks only the aluminium parts (class wb-skin), in both themes.
+const FINISH_CSS = `
+.wb-wrap{position:relative}
+.wb-swatches{position:absolute;top:6px;inset-inline-end:0;display:flex;gap:8px;z-index:1}
+.wb-swatch{display:flex;align-items:center;gap:6px;font:inherit;font-size:12px;color:var(--anatomy-muted);background:none;border:1px solid var(--anatomy-faint);border-radius:999px;padding:3px 10px 3px 8px;cursor:pointer}
+.wb-swatch[aria-checked="true"]{color:var(--anatomy-strong);border-color:var(--anatomy-mid)}
+.wb-swatch span{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px #0000002e}
+.wb-swatch[data-finish="black"] span{background:#1d1d20}
+.wb-swatch[data-finish="red"] span{background:#c42e33}
+.wb-swatch:focus-visible{outline:2px solid var(--anatomy-mid);outline-offset:2px}
+.iso[data-finish="black"] .wb-skin{--anatomy-paper:#080808;--anatomy-face:#0a0a0a;--anatomy-top:#141414;--anatomy-shade-0:#060606;--anatomy-shade-1:#080808;--anatomy-shade-2:#0b0b0b;--anatomy-shade-3:#0e0e0e;--anatomy-mid:#5c5c5c;--anatomy-lo:#2e2e2e;--anatomy-faint:#202020}
+.iso[data-theme="light"][data-finish="black"] .wb-skin{--anatomy-paper:#303033;--anatomy-face:#303033;--anatomy-top:#4a4a4e;--anatomy-shade-0:#28282b;--anatomy-shade-1:#2e2e31;--anatomy-shade-2:#353538;--anatomy-shade-3:#3d3d41;--anatomy-mid:#111114;--anatomy-lo:#5e5e62;--anatomy-faint:#545458}
+.iso[data-finish="red"] .wb-skin{--anatomy-paper:#4a0f11;--anatomy-face:#5a1214;--anatomy-top:#a8292d;--anatomy-shade-0:#5a1214;--anatomy-shade-1:#6e171a;--anatomy-shade-2:#821c20;--anatomy-shade-3:#962226;--anatomy-mid:#d9575b;--anatomy-lo:#b5373b;--anatomy-faint:#7a1a1d}
+.iso[data-theme="light"][data-finish="red"] .wb-skin{--anatomy-paper:#c42e33;--anatomy-face:#c42e33;--anatomy-top:#ea6266;--anatomy-shade-0:#b3262b;--anatomy-shade-1:#c42e33;--anatomy-shade-2:#d4383d;--anatomy-shade-3:#e04a4f;--anatomy-mid:#6e1215;--anatomy-lo:#e8777a;--anatomy-faint:#de6064}
+`;
+const FINISH_JS = `
+const root = document.querySelector(".iso");
+const pick = (id) => {
+  root.setAttribute("data-finish", id);
+  document.querySelectorAll(".wb-swatch").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.finish === id)));
+};
+document.querySelectorAll(".wb-swatch").forEach((b) => b.addEventListener("click", () => pick(b.dataset.finish)));
+document.querySelector(".wb-swatches").addEventListener("keydown", (e) => {
+  if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+  e.preventDefault();
+  const list = [...document.querySelectorAll(".wb-swatch")];
+  const at = list.findIndex((b) => b.getAttribute("aria-checked") === "true");
+  const next = list[(at + 1) % list.length];
+  pick(next.dataset.finish); next.focus();
+});
+pick(new URLSearchParams(location.search).get("color") === "red" ? "red" : "black");
+`;
+
 const plateBody = k.plateHtml({
   fig: "איור 1",
   title: "מנפץ חלונות עם קפיץ",
@@ -521,12 +565,13 @@ const plateBody = k.plateHtml({
     { mark: "lit", label: "קצה הקרביד והסדקים שהוא יוצר" },
     { mark: "raised", label: "בוכנה, פין ומשקולת פלדה בתוך צינור של 17 על 92 מ״מ" },
     { mark: "dim", label: "כוס יניקה מגומי, 31 מ״מ, להצמדה לחלון או ללוח המחוונים" },
+    { mark: "red", label: "צבע גוף האלומיניום: שחור או אדום, לבחירה בכפתורים שבפינה" },
   ],
   caption:
     "לוחצים את הקצה על הזכוכית, והבוכנה נדחפת לתוך הצינור ודורכת את הקפיץ הראשי שמעל משקולת פלדה. אחרי כ-5 מ״מ של מהלך המשקולת מחליקה מהפין, הקפיץ יורה אותה על הבוכנה, וכל המכה מתרכזת בנקודת קרביד זעירה אחת. זכוכית צד מחוסמת נמצאת במתח פנימי, ולכן פגיעה בנקודה אחת מפרקת את כל החלון לחתיכות קטנות. אין צורך להניף את היד, כך שזה עובד גם במקום צפוף. המהלך והחלקים הפנימיים מצוירים כדי להמחיש את אופן הפעולה ולא נמדדו מהמוצר עצמו. השמשה הקדמית עשויה זכוכית רבודה ולא תישבר כך.",
-  body: `<div class="iso-stage" tabindex="0" role="slider" aria-label="מנפץ חלונות: מקשי החצים לוחצים אותו אל הזכוכית" aria-valuemin="0" aria-valuemax="${LIFT + TRAVEL}" aria-valuenow="0">${svg}</div>`,
+  body: `<div class="wb-wrap"><div class="wb-swatches" role="radiogroup" aria-label="צבע">${SWATCHES}</div><div class="iso-stage" tabindex="0" role="slider" aria-label="מנפץ חלונות: מקשי החצים לוחצים אותו אל הזכוכית" aria-valuemin="0" aria-valuemax="${LIFT + TRAVEL}" aria-valuenow="0">${svg}</div></div>`,
 });
 
 const name = theme === "light" ? "window-breaker-light.html" : "window-breaker.html";
-writeFileSync(join(HERE, name), k.pageHtml({ title: "מנפץ חלונות עם קפיץ", theme, body: plateBody, script: kitScript() + live }).replace('<html lang="en">', '<html lang="he" dir="rtl">').replace("</head>", "<style>[dir=rtl] .iso *{letter-spacing:0!important}</style></head>"));
+writeFileSync(join(HERE, name), k.pageHtml({ title: "מנפץ חלונות עם קפיץ", theme, body: plateBody, script: kitScript() + live + FINISH_JS }).replace('<html lang="en">', '<html lang="he" dir="rtl">').replace("</head>", "<style>[dir=rtl] .iso *{letter-spacing:0!important}" + FINISH_CSS + "</style></head>"));
 console.log("wrote", name);
