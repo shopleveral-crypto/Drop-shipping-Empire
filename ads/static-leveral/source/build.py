@@ -48,6 +48,9 @@ h1 .w{color:#fff;background:%(red)s;padding:0 14px;border-radius:12px;box-decora
 .note{display:flex;align-items:center;gap:14px;font-weight:700;font-size:34px;margin-top:26px;color:#E6E8EB}
 .note svg{width:40px;height:40px;color:%(red)s}
 .prod{position:absolute}
+.strip{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.strip span{display:flex;align-items:center;gap:12px;background:rgba(18,20,23,.82);border:2px solid rgba(255,255,255,.16);border-radius:16px;padding:12px 20px;font-weight:800;font-size:32px;color:#fff}
+.strip svg{width:36px;height:36px;color:%(red)s}
 .what{align-self:flex-start;display:inline-block;background:#fff;color:#121417;font-weight:700;font-size:34px;padding:10px 24px;border-radius:14px;margin-bottom:28px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .what b{font-weight:900;color:%(red)s}
 .light .what{background:#121417;color:#fff}
@@ -122,10 +125,10 @@ ADS['N3_ready'] = dict(bg='night.jpg', pos={'45':'center 70%','916':'center'},
 # ---------------- Retargeting ----------------
 ADS['R1_bundles'] = dict(bg=None, shade='radial-gradient(110% 70% at 30% 75%,#3A1216 0%,#121417 62%)',
  extra=lambda fmt: ''.join(cut(fmt, l45, b45, h45, l9, b9, h9, rot=r) for (l45,b45,h45,l9,b9,h9,r) in [
-   (60,150,560,80,420,680,-22),(300,130,600,330,400,730,-4),(560,150,560,600,420,680,14)]),
+   (90,150,470,90,400,600,-22),(320,135,500,340,385,640,-4),(560,150,470,600,400,600,14)]),
  body=lambda fmt: f'''{WHAT}
 <h1>ומה עם שאר<br><em>הרכבים במשפחה?</em></h1>
-<div class="sub">יש חבילות לכל רכב בבית – בדקו באתר.</div>
+<div class="sub">כלי חילוץ קטן שנצמד לדשבורד: שובר את חלון הצד וחותך את החגורה. כדאי שיהיה אחד בכל רכב – יש חבילות משפחתיות באתר.</div>
 <div class="grow"></div>{bar(NAME, 'לבחירת חבילה')}''')
 
 ADS['R2_how_it_works'] = dict(bg=None, shade='radial-gradient(90% 60% at 20% 70%,#3A1216 0%,#121417 65%)',
@@ -148,12 +151,16 @@ def page(name, ad, fmt):
     css = CSS % dict(wtop=top+84, H=H, pos=pos, top=top, bot=bot, h1=h1, red=RED)
     bg = f'<div class="bg" style="background-image:url({IMG}{ad["bg"]})"></div>' if ad.get('bg') else ''
     extra = ad['extra'](fmt) if 'extra' in ad else ''
+    body = ad['body'](fmt)
+    if 'class="feat"' not in body:
+        strip = '<div class="strip">' + ''.join(f'<span>{ICON[i]}{t}</span>' for i, t in [('glass','שובר חלון צד'),('cut','חותך חגורה'),('pin','נצמד לדשבורד')]) + '</div>'
+        body = body.replace('<div class="grow"></div>', strip + '<div class="grow"></div>', 1)
     cls = 'light' if ad.get('light') else 'dark'
     logo = 'leveral-logo.png'
     lg = f'<img src="{IMG}{logo}" style="position:absolute;left:64px;top:{top+6}px;height:46px;{"filter:brightness(0)" if ad.get("light") else "filter:brightness(0) invert(1)"}">'
     return f'''<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><style>{css}</style></head>
 <body class="{cls}"><div style="position:absolute;inset:0;overflow:hidden">{bg}<div class="shade" style="background:{ad['shade']}"></div>{extra}</div>{lg}
-<div class="wrap">{ad['body'](fmt)}</div></body></html>'''
+<div class="wrap">{body}</div></body></html>'''
 
 os.makedirs(f'{D}/html', exist_ok=True)
 jobs = []
