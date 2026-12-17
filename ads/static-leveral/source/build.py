@@ -10,6 +10,7 @@ ICON = {
  'bolt': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>',
  'lock': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
  'chat': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',
+ 'shield': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
  'truck': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>',
 }
 
@@ -70,7 +71,7 @@ def f(icon, t, s=''):
 
 def bar(price, cta='לפרטים והזמנה', logo='leveral-logo.png'):
     p = f'<div class="price">{price}</div>' if price else ''
-    t = '<div class="trust">' + ''.join(f'<div>{ICON[i]}{x}</div>' for i, x in [('truck','משלוח חינם לכל הארץ'),('lock','תשלום מאובטח'),('chat','שירות לקוחות בעברית')]) + '</div>'
+    t = '<div class="trust">' + ''.join(f'<div>{ICON[i]}{x}</div>' for i, x in [('truck','משלוח חינם לכל הארץ'),('lock','תשלום מאובטח'),('shield','אחריות 6 חודשים')]) + '</div>'
     return f'{t}<div class="bar"><div class="cta">{cta} ←</div>{p}</div>'
 
 ADS = {}
