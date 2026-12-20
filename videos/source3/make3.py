@@ -108,7 +108,7 @@ def build(n):
     beats,endd,bodyd=plan(n); B=V[n]; assert len(B)==len(beats),(n,len(B),len(beats))
     items=[{'file':f'{D}/ov3/{n}_{i}.png','html':h} for i,(cl,h) in enumerate(B)]
     json.dump(items,open(f'{D}/ov3/items.json','w'),ensure_ascii=False)
-    subprocess.run(['node',f'{D}/render_ov.js',f'{D}/ov3/items.json'],check=True)
+    if not os.environ.get('REMUX'): subprocess.run(['node',f'{D}/render_ov.js',f'{D}/ov3/items.json'],check=True)
     args=[];fl='';k=0;t=0;ov=[];notes=[]
     for i,((cl,h),tgt) in enumerate(zip(B,beats)):
         N=sum(c[1] for c in cl); t0=t
@@ -130,16 +130,17 @@ def build(n):
         fl+=f"[{cur}][{k}:v]overlay=0:0:enable='between(t,{a:.3f},{b-0.001:.3f})'[o{i}];"; cur=f'o{i}'; k+=1
     fl+=f'[{cur}]format=yuv420p[vout]'
     body=f'{D}/out5/{n}_body.mp4'
-    subprocess.run(['ffmpeg','-v','error','-y',*args,'-filter_complex',fl,'-map','[vout]','-c:v','libx264','-crf','16','-preset','medium','-pix_fmt','yuv420p','-r','30','-t',f'{t:.3f}',body],check=True)
+    if not os.environ.get('REMUX'): subprocess.run(['ffmpeg','-v','error','-y',*args,'-filter_complex',fl,'-map','[vout]','-c:v','libx264','-crf','16','-preset','medium','-pix_fmt','yuv420p','-r','30','-t',f'{t:.3f}',body],check=True)
     XF=0.3; endd2=endd+XF
-    endf=f'{D}/out5/{n}_end.mp4'; make_end(endd2,endf)
+    endf=f'{D}/out5/{n}_end.mp4'
+    if not os.environ.get('REMUX'): make_end(endd2,endf)
     total=t+endd
     # audio: continuous take
     s0=S[n][0]; mp3=f'{D}/vo3/{n[:2]}.mp3'
     a0=max(0,s0-0.06); lead=LEAD-(s0-a0)/T
     af=(f'[2:a]atrim=start={a0:.3f},asetpts=PTS-STARTPTS,aresample=48000,atempo={T},afade=t=in:d=0.03,adelay={int(lead*1000)}|{int(lead*1000)},'
         'highpass=f=80,equalizer=f=250:t=q:w=1:g=-1.5,equalizer=f=4000:t=q:w=1:g=1.5,acompressor=threshold=-20dB:ratio=3:attack=5:release=120,'
-        f'loudnorm=I=-14:TP=-1.5:LRA=7,apad=whole_dur={total:.3f},atrim=duration={total:.3f},afade=t=out:st={total-0.4:.3f}:d=0.4[a]')
+        f'loudnorm=I=-14:TP=-1.5:LRA=7,aresample=48000,asetpts=N/SR/TB,apad=whole_dur={total:.3f},atrim=duration={total:.3f},afade=t=out:st={total-0.4:.3f}:d=0.4[a]')
     out=f'{D}/out5/{n}.mp4'
     subprocess.run(['ffmpeg','-v','error','-y','-i',body,'-i',endf,'-i',mp3,'-filter_complex',
         f'[0:v][1:v]xfade=transition=fade:duration={XF}:offset={t-XF:.3f},format=yuv420p[v];'+af,
