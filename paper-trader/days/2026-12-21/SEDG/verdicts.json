@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-21",
+  "now_new_york": "2026-12-21 14:05",
+  "paper": true,
+  "results": [
+    {
+      "index": 1,
+      "symbol": "SEDG",
+      "side": "buy",
+      "kind": "entry",
+      "amount": "128 shares",
+      "value_usd": 2841.6,
+      "entry_ref": 22.2,
+      "entry_ref_from": "plan",
+      "stop": 21.73,
+      "target": 23.14,
+      "risk_per_share": 0.47,
+      "max_loss": 60.16,
+      "reward_risk": 2.0,
+      "fingerprint": "554065333d6ff018",
+      "verdict": "PASS",
+      "reasons": [],
+      "warnings": [],
+      "info": [
+        "entry 22.20 (the plan's entry), stop 21.73, target 23.14: risk 0.47 a share",
+        "max loss $60.16 (limit $60.24), reward:risk 2.00 (min 1)",
+        "today before this: 0 of 1 trades, $0 of $60.24 daily loss"
+      ]
+    }
+  ],
+  "pass": 1,
+  "block": 0,
+  "warnings": [],
+  "cash_after": 3182.5,
+  "today": {
+    "orders_placed": 0,
+    "entries_placed": 0,
+    "loss_at_risk": 0.0,
+    "day_trades_5d": null
+  },
+  "checked_at": "2026-12-21T21:40:44Z",
+  "orders_file": "/home/user/Drop-shipping-Empire/paper-trader/days/2026-12-21/SEDG/orders.json"
+}

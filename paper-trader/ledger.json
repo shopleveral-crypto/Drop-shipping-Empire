@@ -1,0 +1,28 @@
+{
+  "start_capital_ils": 20000,
+  "start_date": "2026-12-21",
+  "days": [
+    {
+      "date": "2026-12-21",
+      "usd_ils": 3.32,
+      "equity_start_ils": 20000,
+      "ticker": "SEDG",
+      "qty": 128,
+      "entry": 22.2,
+      "entry_time": "14:05",
+      "stop": 21.73,
+      "target": 23.14,
+      "exit": 21.73,
+      "exit_time": "15:50",
+      "exit_reason": "סטופ",
+      "r_multiple": -1.0,
+      "pnl_usd": -60.16,
+      "pnl_ils": -199.73,
+      "tm_avg_R": 0.171,
+      "tm_p_target": 0.0386,
+      "tm_p_stop": 0.1937,
+      "reason": "הפריצה הראשונה ברשימה שעברה את מכונת הזמן ואת בדיקת הסיכונים",
+      "equity_ils": 19800.27
+    }
+  ]
+}

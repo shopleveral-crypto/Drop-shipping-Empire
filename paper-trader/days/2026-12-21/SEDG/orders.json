@@ -1,0 +1,31 @@
+{
+  "created_by": "trader-budget",
+  "created_at": "2026-12-21T19:05:00Z",
+  "status": "proposed",
+  "paper": true,
+  "note": "Proposals only. Nothing is placed until trader-risk passes each order and you say yes to it in the chat.",
+  "source": "trader/plan.json (SEDG orb 2026-12-21)",
+  "orders": [
+    {
+      "symbol": "SEDG",
+      "side": "buy",
+      "qty": "128",
+      "type": "market",
+      "time_in_force": "day",
+      "order_class": "bracket",
+      "take_profit_limit_price": "23.14",
+      "stop_loss_stop_price": "21.73",
+      "why": "opening-range breakout on SEDG: 128 shares, bound by your $60.24 max loss per trade (128 x 0.47 = $60.16 at the stop)",
+      "plan": {
+        "entry": 22.2,
+        "stop": 21.73,
+        "target": 23.14,
+        "risk_per_share": 0.47,
+        "max_loss": 60.16,
+        "setup": "orb",
+        "entry_time": "2:05 PM",
+        "flat_by": "15:55"
+      }
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "day": {
+    "date": "2026-12-21",
+    "usd_ils": 3.32,
+    "equity_start_ils": 20000,
+    "ticker": "SEDG",
+    "qty": 128,
+    "entry": 22.2,
+    "entry_time": "14:05",
+    "stop": 21.73,
+    "target": 23.14,
+    "exit": 21.73,
+    "exit_time": "15:50",
+    "exit_reason": "סטופ",
+    "r_multiple": -1.0,
+    "pnl_usd": -60.16,
+    "pnl_ils": -199.73,
+    "tm_avg_R": 0.171,
+    "tm_p_target": 0.0386,
+    "tm_p_stop": 0.1937,
+    "reason": "הפריצה הראשונה ברשימה שעברה את מכונת הזמן ואת בדיקת הסיכונים",
+    "equity_ils": 19800.27
+  },
+  "entries": [
+    {
+      "ticker": "AMD",
+      "entry_status": "expired",
+      "trigger": null,
+      "opening_range": {
+        "high": 514.3,
+        "low": 502.0,
+        "minutes": 15,
+        "bars": 3,
+        "of": 3,
+        "complete": true,
+        "avg_volume": 1880385
+      },
+      "reason": "no close above the range high $514.30 by 15:30, the last time for a new entry"
+    },
+    {
+      "ticker": "IREN",
+      "entry_status": "expired",
+      "trigger": null,
+      "opening_range": {
+        "high": 14.77,
+        "low": 13.85,
+        "minutes": 15,
+        "bars": 3,
+        "of": 3,
+        "complete": true,
+        "avg_volume": 5860599
+      },
+      "reason": "no close above the range high $14.77 by 15:30, the last time for a new entry"
+    },
+    {
+      "ticker": "META",
+      "entry_status": "triggered",
+      "trigger": {
+        "time": "10:20 AM",
+        "close_time": "10:20",
+        "bar_start": "10:15",
+        "bar_index": 9,
+        "price": 733.59,
+        "close": 733.5900268554688,
+        "volume": 179082,
+        "volume_x": 0.24,
+        "pct_over": 0.0
+      },
+      "opening_range": {
+        "high": 733.57,
+        "low": 722.67,
+        "minutes": 15,
+        "bars": 3,
+        "of": 3,
+        "complete": true,
+        "avg_volume": 739472
+      },
+      "reason": "the 10:15 bar closed above the range high"
+    },
+    {
+      "ticker": "MU",
+      "entry_status": "expired",
+      "trigger": null,
+      "opening_range": {
+        "high": 807.0,
+        "low": 788.6,
+        "minutes": 15,
+        "bars": 3,
+        "of": 3,
+        "complete": true,
+        "avg_volume": 1743216
+      },
+      "reason": "no close above the range high $807.00 by 15:30, the last time for a new entry"
+    },
+    {
+      "ticker": "NBIS",
+      "entry_status": "expired",
+      "trigger": null,
+      "opening_range": {
+        "high": 106.52,
+        "low": 99.31,
+        "minutes": 15,
+        "bars": 3,
+        "of": 3,
+        "complete": true,
+        "avg_volume": 1640063
+      },
+      "reason": "no close above the range high $106.52 by 15:30, the last time for a new entry"
+    },
+    {
+      "ticker": "NFLX",
+      "entry_status": "triggered",
+      "trigger": {
+        "time": "10:00 AM",
+        "close_time": "10:00",
+        "bar_start": "09:55",
+        "bar_index": 5,
+        "price": 62.85,
+        "close": 62.845001220703125,
+        "volume": 474522,
+        "volume_x": 0.31,
+        "pct_over": 0.34
+      },
+      "opening_range": {
+        "high": 62.63,
+        "low": 61.28,
+        "minutes": 15,
+        "bars": 3,
+        "of": 3,
+        "complete": true,
+        "avg_volume": 1515912
+      },
+      "reason": "the 9:55 bar closed above the range high"
+    },
+    {
+      "ticker": "NKLR",
+      "entry_status": "expired",
+      "trigger": null,
+      "opening_range": {
+        "high": 1.94,
+        "low": 1.75,
+        "minutes": 15,
+        "bars": 3,
+        "of": 3,
+        "complete": true,
+        "avg_volume": 34021
+      },
+      "reason": "no close above the range high $1.94 by 15:30, the last time for a new entry"
+    },
+    {
+      "ticker": "NVDA",
+      "entry_status": "expired",
+      "trigger": null,
+      "opening_range": {
+        "high": 145.93,
+        "low": 141.14,
+        "minutes": 15,
+        "bars": 3,
+        "of": 3,
+        "complete": true,
+        "avg_volume": 29188121
+      },
+      "reason": "no close above the range high $145.93 by 15:30, the last time for a new entry"
+    },
+    {
+      "ticker": "PLTK",
+      "entry_status": "expired",
+      "trigger": null,
+      "opening_range": {
+        "high": 1.84,
+        "low": 1.79,
+        "minutes": 15,
+        "bars": 3,
+        "of": 3,
+        "complete": true,
+        "avg_volume": 62695
+      },
+      "reason": "no close above the range high $1.84 by 15:30, the last time for a new entry"
+    },
+    {
+      "ticker": "SEDG",
+      "entry_status": "triggered",
+      "trigger": {
+        "time": "2:05 PM",
+        "close_time": "14:05",
+        "bar_start": "14:00",
+        "bar_index": 54,
+        "price": 22.2,
+        "close": 22.204999923706055,
+        "volume": 17673,
+        "volume_x": 0.17,
+        "pct_over": 0.25
+      },
+      "opening_range": {
+        "high": 22.15,
+        "low": 21.31,
+        "minutes": 15,
+        "bars": 3,
+        "of": 3,
+        "complete": true,
+        "avg_volume": 104990
+      },
+      "reason": "the 14:00 bar closed above the range high"
+    },
+    {
+      "ticker": "SNDK",
+      "entry_status": "expired",
+      "trigger": null,
+      "opening_range": {
+        "high": 92.11,
+        "low": 88.43,
+        "minutes": 15,
+        "bars": 3,
+        "of": 3,
+        "complete": true,
+        "avg_volume": 7116164
+      },
+      "reason": "no close above the range high $92.11 by 15:30, the last time for a new entry"
+    },
+    {
+      "ticker": "ANT",
+      "entry_status": "expired",
+      "trigger": null,
+      "opening_range": {
+        "high": 150.68,
+        "low": 141.1,
+        "minutes": 15,
+        "bars": 3,
+        "of": 3,
+        "complete": true,
+        "avg_volume": 14128452
+      },
+      "reason": "no close above the range high $150.68 by 15:30, the last time for a new entry"
+    }
+  ],
+  "evaluated": [
+    {
+      "ticker": "NFLX",
+      "time": "10:00",
+      "avg_R": -0.163,
+      "p_target": 0.0257,
+      "p_stop": 0.3726,
+      "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 6 % (target first 2.6 % vs stop first 37.3 %).",
+      "skip": "מכונת הזמן: ממוצע R של -0.163, לא מעל 0.0"
+    },
+    {
+      "ticker": "META",
+      "time": "10:20",
+      "avg_R": -0.028,
+      "p_target": 0.2726,
+      "p_stop": 0.615,
+      "verdict": "Close to break-even: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 31 % (target first 27.3 % vs stop first 61.5 %).",
+      "skip": "מכונת הזמן: ממוצע R של -0.028, לא מעל 0.0"
+    },
+    {
+      "ticker": "SEDG",
+      "time": "14:05",
+      "avg_R": 0.171,
+      "p_target": 0.0386,
+      "p_stop": 0.1937,
+      "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 17 % (target first 3.9 % vs stop first 19.4 %).",
+      "chosen": true
+    }
+  ]
+}
