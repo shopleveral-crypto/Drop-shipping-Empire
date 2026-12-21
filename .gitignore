@@ -1,2 +1,3 @@
 # Local data written by the trader-* skills (config with personal email, watchlists, orders)
 trader/
+__pycache__/
