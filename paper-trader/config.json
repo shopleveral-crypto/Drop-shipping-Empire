@@ -1,5 +1,5 @@
 {
-  "tickers": ["AMD", "IREN", "META", "MU", "NBIS", "NFLX", "NKLR", "NVDA", "PLTK", "SEDG", "SNDK"],
+  "tickers": ["AMD", "IREN", "META", "MU", "NBIS", "NFLX", "NKLR", "NVDA", "PLTK", "SEDG", "SNDK", "ANT"],
   "start_date": "2026-12-21",
   "start_capital_ils": 20000,
   "risk_per_trade_pct": 1.0,
