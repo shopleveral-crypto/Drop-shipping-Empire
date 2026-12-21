@@ -1,0 +1,16 @@
+{
+  "tickers": ["AMD", "IREN", "META", "MU", "NBIS", "NFLX", "NKLR", "NVDA", "PLTK", "SEDG", "SNDK"],
+  "start_date": "2026-12-21",
+  "start_capital_ils": 20000,
+  "risk_per_trade_pct": 1.0,
+  "max_position_pct": 90,
+  "cash_buffer_pct": 10,
+  "min_reward_risk": 1.0,
+  "stop_rule": "or-mid",
+  "target": "2R",
+  "flat_by": "15:55",
+  "no_entries_before": "09:45",
+  "no_entries_after": "15:30",
+  "timemachine_seed": 19,
+  "min_avg_r": 0.0
+}
