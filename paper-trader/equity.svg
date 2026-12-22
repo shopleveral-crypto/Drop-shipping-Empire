@@ -1,21 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" font-family="Arial, sans-serif">
 <rect width="100%" height="100%" fill="#ffffff"/>
-<text x="80" y="28" font-size="18" font-weight="bold" fill="#1f2937">Paper account (ILS): 19,800  (-1.00%)</text>
+<text x="80" y="28" font-size="18" font-weight="bold" fill="#1f2937">Paper account (ILS): 19,607  (-1.97%)</text>
 <line x1="80" x2="870" y1="360.0" y2="360.0" stroke="#e5e7eb"/>
-<text x="72" y="364.0" font-size="12" fill="#6b7280" text-anchor="end">19,600</text>
+<text x="72" y="364.0" font-size="12" fill="#6b7280" text-anchor="end">19,407</text>
 <line x1="80" x2="870" y1="282.5" y2="282.5" stroke="#e5e7eb"/>
-<text x="72" y="286.5" font-size="12" fill="#6b7280" text-anchor="end">19,750</text>
+<text x="72" y="286.5" font-size="12" fill="#6b7280" text-anchor="end">19,605</text>
 <line x1="80" x2="870" y1="205.0" y2="205.0" stroke="#e5e7eb"/>
-<text x="72" y="209.0" font-size="12" fill="#6b7280" text-anchor="end">19,900</text>
+<text x="72" y="209.0" font-size="12" fill="#6b7280" text-anchor="end">19,803</text>
 <line x1="80" x2="870" y1="127.5" y2="127.5" stroke="#e5e7eb"/>
-<text x="72" y="131.5" font-size="12" fill="#6b7280" text-anchor="end">20,050</text>
+<text x="72" y="131.5" font-size="12" fill="#6b7280" text-anchor="end">20,002</text>
 <line x1="80" x2="870" y1="50.0" y2="50.0" stroke="#e5e7eb"/>
 <text x="72" y="54.0" font-size="12" fill="#6b7280" text-anchor="end">20,200</text>
-<line x1="80" x2="870" y1="153.4" y2="153.4" stroke="#9ca3af" stroke-dasharray="5,4"/>
-<path d="M80.0,153.4 L870.0,256.6" fill="none" stroke="#2563eb" stroke-width="2.5"/>
-<circle cx="80.0" cy="153.4" r="4" fill="#6b7280"/>
-<circle cx="870.0" cy="256.6" r="4" fill="#dc2626"/>
+<line x1="80" x2="870" y1="128.1" y2="128.1" stroke="#9ca3af" stroke-dasharray="5,4"/>
+<path d="M80.0,128.1 L475.0,206.2 L870.0,281.9" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<circle cx="80.0" cy="128.1" r="4" fill="#6b7280"/>
+<circle cx="475.0" cy="206.2" r="4" fill="#dc2626"/>
+<circle cx="870.0" cy="281.9" r="4" fill="#dc2626"/>
 <text x="80.0" y="380" font-size="11" fill="#6b7280" text-anchor="middle">start</text>
-<text x="870.0" y="380" font-size="11" fill="#6b7280" text-anchor="middle">12-21</text>
+<text x="475.0" y="380" font-size="11" fill="#6b7280" text-anchor="middle">12-21</text>
+<text x="870.0" y="380" font-size="11" fill="#6b7280" text-anchor="middle">12-22</text>
 <text x="80" y="408" font-size="11" fill="#9ca3af">Simulated paper trading, not real money. Not financial advice.</text>
 </svg>
