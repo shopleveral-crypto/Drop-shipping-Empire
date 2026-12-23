@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-23",
+  "now_new_york": "2026-12-23 09:50",
+  "paper": true,
+  "results": [
+    {
+      "index": 1,
+      "symbol": "ANT",
+      "side": "buy",
+      "kind": "entry",
+      "amount": "14 shares",
+      "value_usd": 2061.36,
+      "entry_ref": 147.24,
+      "entry_ref_from": "plan",
+      "stop": 143.15,
+      "target": 155.42,
+      "risk_per_share": 4.09,
+      "max_loss": 57.26,
+      "reward_risk": 2.0,
+      "fingerprint": "f23f5b77d2d7f7c8",
+      "verdict": "PASS",
+      "reasons": [],
+      "warnings": [],
+      "info": [
+        "entry 147.24 (the plan's entry), stop 143.15, target 155.42: risk 4.09 a share",
+        "max loss $57.26 (limit $59.47), reward:risk 2.00 (min 1)",
+        "today before this: 0 of 1 trades, $0 of $59.47 daily loss"
+      ]
+    }
+  ],
+  "pass": 1,
+  "block": 0,
+  "warnings": [],
+  "cash_after": 3885.62,
+  "today": {
+    "orders_placed": 0,
+    "entries_placed": 0,
+    "loss_at_risk": 0.0,
+    "day_trades_5d": null
+  },
+  "checked_at": "2026-12-23T21:40:49Z",
+  "orders_file": "/home/user/Drop-shipping-Empire/paper-trader/days/2026-12-23/ANT/orders.json"
+}

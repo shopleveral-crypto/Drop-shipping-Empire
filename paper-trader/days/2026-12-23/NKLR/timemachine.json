@@ -1,0 +1,8 @@
+{
+  "mc": {},
+  "history": {},
+  "verdict": null,
+  "verdict_notes": null,
+  "warnings": null,
+  "error": "timemachine.py: only 2 full session(s) of NKLR before 2026-12-23 in the data; the time machine needs at least 20"
+}

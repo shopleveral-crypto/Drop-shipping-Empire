@@ -1,0 +1,28 @@
+{
+  "created_by": "trader-exit",
+  "symbol": "IREN",
+  "side": "buy",
+  "date": "2026-12-23",
+  "setup": "orb",
+  "entry": 12.34,
+  "entry_time": "9:50 AM",
+  "entry_bar": 3,
+  "interval": "5m",
+  "opening_range": {
+    "high": 12.28,
+    "low": 11.84,
+    "minutes": 15
+  },
+  "stop": 12.06,
+  "stop_rule": "or_mid",
+  "stop_label": "opening-range midpoint",
+  "target": 12.9,
+  "target_r": 2.0,
+  "target_label": "2R (two times the risk)",
+  "risk_per_share": 0.28,
+  "reward_risk": 2.0,
+  "flat_by": "15:55",
+  "stop_detail": "($12.28 + $11.84) / 2 = $12.06",
+  "created_at": "2026-12-23T14:50:00Z",
+  "note": "A stop is a plan, not a guarantee: a gap or a fast market can fill past it."
+}
