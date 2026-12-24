@@ -1,0 +1,22 @@
+{
+  "created_by": "trader-entry",
+  "symbol": "ANT",
+  "setup": "orb",
+  "side": "buy",
+  "date": "2026-12-24",
+  "status": "triggered",
+  "time": "10:55 AM",
+  "bar_start": "10:50",
+  "bar_index": 16,
+  "price": 160.18,
+  "level": 160.1,
+  "interval": "5m",
+  "opening_range": {
+    "high": 160.1,
+    "low": 154.52,
+    "minutes": 15
+  },
+  "source": "yahoo",
+  "checked_at": "2026-12-24T15:55:00Z",
+  "reason": "the 10:50 bar closed above the range high"
+}

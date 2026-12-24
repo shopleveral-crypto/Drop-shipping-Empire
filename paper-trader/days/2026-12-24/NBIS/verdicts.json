@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-24",
+  "now_new_york": "2026-12-24 10:35",
+  "paper": true,
+  "results": [
+    {
+      "index": 1,
+      "symbol": "NBIS",
+      "side": "buy",
+      "kind": "entry",
+      "amount": "34 shares",
+      "value_usd": 3317.72,
+      "entry_ref": 97.58,
+      "entry_ref_from": "plan",
+      "stop": 95.83,
+      "target": 101.08,
+      "risk_per_share": 1.75,
+      "max_loss": 59.5,
+      "reward_risk": 2.0,
+      "fingerprint": "9682f6739b0e0f02",
+      "verdict": "PASS",
+      "reasons": [],
+      "warnings": [],
+      "info": [
+        "entry 97.58 (the plan's entry), stop 95.83, target 101.08: risk 1.75 a share",
+        "max loss $59.50 (limit $60.20), reward:risk 2.00 (min 1)",
+        "today before this: 0 of 1 trades, $0 of $60.20 daily loss"
+      ]
+    }
+  ],
+  "pass": 1,
+  "block": 0,
+  "warnings": [
+    "early close at 1:00 p.m. today (Christmas Eve): no new entries after 12:30"
+  ],
+  "cash_after": 2702.01,
+  "today": {
+    "orders_placed": 0,
+    "entries_placed": 0,
+    "loss_at_risk": 0.0,
+    "day_trades_5d": null
+  },
+  "checked_at": "2026-12-24T21:40:59Z",
+  "orders_file": "/home/user/Drop-shipping-Empire/paper-trader/days/2026-12-24/NBIS/orders.json"
+}

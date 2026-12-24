@@ -1,0 +1,28 @@
+{
+  "created_by": "trader-exit",
+  "symbol": "NBIS",
+  "side": "buy",
+  "date": "2026-12-24",
+  "setup": "orb",
+  "entry": 97.58,
+  "entry_time": "10:35 AM",
+  "entry_bar": 12,
+  "interval": "5m",
+  "opening_range": {
+    "high": 97.14,
+    "low": 94.52,
+    "minutes": 15
+  },
+  "stop": 95.83,
+  "stop_rule": "or_mid",
+  "stop_label": "opening-range midpoint",
+  "target": 101.08,
+  "target_r": 2.0,
+  "target_label": "2R (two times the risk)",
+  "risk_per_share": 1.75,
+  "reward_risk": 2.0,
+  "flat_by": "12:55",
+  "stop_detail": "($97.14 + $94.52) / 2 = $95.83",
+  "created_at": "2026-12-24T15:35:00Z",
+  "note": "A stop is a plan, not a guarantee: a gap or a fast market can fill past it."
+}
