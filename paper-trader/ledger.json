@@ -77,6 +77,28 @@
       "pnl_usd": 0.0,
       "pnl_ils": 0.0,
       "equity_ils": 19839.24
+    },
+    {
+      "date": "2026-12-28",
+      "usd_ils": 3.314,
+      "equity_start_ils": 19839.24,
+      "ticker": "AMD",
+      "qty": 11,
+      "entry": 476.16,
+      "entry_time": "14:15",
+      "stop": 471.73,
+      "target": 485.02,
+      "exit": 481.15,
+      "exit_time": "15:55",
+      "exit_reason": "סגירה ב-15:55",
+      "r_multiple": 1.13,
+      "pnl_usd": 54.89,
+      "pnl_ils": 181.91,
+      "tm_avg_R": 0.003,
+      "tm_p_target": 0.1706,
+      "tm_p_stop": 0.5058,
+      "reason": "הפריצה הראשונה ברשימה שעברה את מכונת הזמן ואת בדיקת הסיכונים",
+      "equity_ils": 20021.15
     }
   ]
 }

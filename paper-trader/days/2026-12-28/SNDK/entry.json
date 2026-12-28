@@ -1,0 +1,22 @@
+{
+  "created_by": "trader-entry",
+  "symbol": "SNDK",
+  "setup": "orb",
+  "side": "buy",
+  "date": "2026-12-28",
+  "status": "triggered",
+  "time": "9:55 AM",
+  "bar_start": "09:50",
+  "bar_index": 4,
+  "price": 85.36,
+  "level": 84.55,
+  "interval": "5m",
+  "opening_range": {
+    "high": 84.55,
+    "low": 82.8,
+    "minutes": 15
+  },
+  "source": "yahoo",
+  "checked_at": "2026-12-28T14:55:00Z",
+  "reason": "the 9:50 bar closed above the range high"
+}

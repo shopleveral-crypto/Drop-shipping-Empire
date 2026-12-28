@@ -1,0 +1,22 @@
+{
+  "created_by": "trader-entry",
+  "symbol": "META",
+  "setup": "orb",
+  "side": "buy",
+  "date": "2026-12-28",
+  "status": "triggered",
+  "time": "10:00 AM",
+  "bar_start": "09:55",
+  "bar_index": 5,
+  "price": 730.47,
+  "level": 728.92,
+  "interval": "5m",
+  "opening_range": {
+    "high": 728.92,
+    "low": 722.0,
+    "minutes": 15
+  },
+  "source": "yahoo",
+  "checked_at": "2026-12-28T15:00:00Z",
+  "reason": "the 9:55 bar closed above the range high"
+}

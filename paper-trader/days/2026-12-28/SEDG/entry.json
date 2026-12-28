@@ -1,0 +1,22 @@
+{
+  "created_by": "trader-entry",
+  "symbol": "SEDG",
+  "setup": "orb",
+  "side": "buy",
+  "date": "2026-12-28",
+  "status": "triggered",
+  "time": "10:15 AM",
+  "bar_start": "10:10",
+  "bar_index": 8,
+  "price": 20.12,
+  "level": 20.09,
+  "interval": "5m",
+  "opening_range": {
+    "high": 20.09,
+    "low": 19.6,
+    "minutes": 15
+  },
+  "source": "yahoo",
+  "checked_at": "2026-12-28T15:15:00Z",
+  "reason": "the 10:10 bar closed above the range high"
+}

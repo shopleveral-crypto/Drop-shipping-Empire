@@ -1,0 +1,22 @@
+{
+  "created_by": "trader-entry",
+  "symbol": "AMD",
+  "setup": "orb",
+  "side": "buy",
+  "date": "2026-12-28",
+  "status": "triggered",
+  "time": "2:15 PM",
+  "bar_start": "14:10",
+  "bar_index": 56,
+  "price": 476.16,
+  "level": 475.67,
+  "interval": "5m",
+  "opening_range": {
+    "high": 475.67,
+    "low": 467.79,
+    "minutes": 15
+  },
+  "source": "yahoo",
+  "checked_at": "2026-12-28T19:15:00Z",
+  "reason": "the 14:10 bar closed above the range high"
+}

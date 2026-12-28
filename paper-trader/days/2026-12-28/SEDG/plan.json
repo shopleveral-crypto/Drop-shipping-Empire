@@ -1,0 +1,28 @@
+{
+  "created_by": "trader-exit",
+  "symbol": "SEDG",
+  "side": "buy",
+  "date": "2026-12-28",
+  "setup": "orb",
+  "entry": 20.12,
+  "entry_time": "10:15 AM",
+  "entry_bar": 8,
+  "interval": "5m",
+  "opening_range": {
+    "high": 20.09,
+    "low": 19.6,
+    "minutes": 15
+  },
+  "stop": 19.84,
+  "stop_rule": "or_mid",
+  "stop_label": "opening-range midpoint",
+  "target": 20.68,
+  "target_r": 2.0,
+  "target_label": "2R (two times the risk)",
+  "risk_per_share": 0.28,
+  "reward_risk": 2.0,
+  "flat_by": "15:55",
+  "stop_detail": "($20.09 + $19.60) / 2 = $19.845, rounded down",
+  "created_at": "2026-12-28T15:15:00Z",
+  "note": "A stop is a plan, not a guarantee: a gap or a fast market can fill past it."
+}

@@ -1,0 +1,28 @@
+{
+  "created_by": "trader-exit",
+  "symbol": "AMD",
+  "side": "buy",
+  "date": "2026-12-28",
+  "setup": "orb",
+  "entry": 476.16,
+  "entry_time": "2:15 PM",
+  "entry_bar": 56,
+  "interval": "5m",
+  "opening_range": {
+    "high": 475.67,
+    "low": 467.79,
+    "minutes": 15
+  },
+  "stop": 471.73,
+  "stop_rule": "or_mid",
+  "stop_label": "opening-range midpoint",
+  "target": 485.02,
+  "target_r": 2.0,
+  "target_label": "2R (two times the risk)",
+  "risk_per_share": 4.43,
+  "reward_risk": 2.0,
+  "flat_by": "15:55",
+  "stop_detail": "($475.67 + $467.79) / 2 = $471.73",
+  "created_at": "2026-12-28T19:15:00Z",
+  "note": "A stop is a plan, not a guarantee: a gap or a fast market can fill past it."
+}

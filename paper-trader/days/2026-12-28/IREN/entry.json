@@ -1,0 +1,22 @@
+{
+  "created_by": "trader-entry",
+  "symbol": "IREN",
+  "setup": "orb",
+  "side": "buy",
+  "date": "2026-12-28",
+  "status": "triggered",
+  "time": "10:10 AM",
+  "bar_start": "10:05",
+  "bar_index": 7,
+  "price": 13.81,
+  "level": 13.74,
+  "interval": "5m",
+  "opening_range": {
+    "high": 13.74,
+    "low": 13.01,
+    "minutes": 15
+  },
+  "source": "yahoo",
+  "checked_at": "2026-12-28T15:10:00Z",
+  "reason": "the 10:05 bar closed above the range high"
+}
