@@ -1,0 +1,28 @@
+{
+  "created_by": "trader-exit",
+  "symbol": "ANT",
+  "side": "buy",
+  "date": "2026-12-29",
+  "setup": "orb",
+  "entry": 158.05,
+  "entry_time": "10:35 AM",
+  "entry_bar": 12,
+  "interval": "5m",
+  "opening_range": {
+    "high": 157.61,
+    "low": 154.31,
+    "minutes": 15
+  },
+  "stop": 155.96,
+  "stop_rule": "or_mid",
+  "stop_label": "opening-range midpoint",
+  "target": 162.23,
+  "target_r": 2.0,
+  "target_label": "2R (two times the risk)",
+  "risk_per_share": 2.09,
+  "reward_risk": 2.0,
+  "flat_by": "15:55",
+  "stop_detail": "($157.61 + $154.31) / 2 = $155.96",
+  "created_at": "2026-12-29T15:35:00Z",
+  "note": "A stop is a plan, not a guarantee: a gap or a fast market can fill past it."
+}
