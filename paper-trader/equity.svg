@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" font-family="Arial, sans-serif">
 <rect width="100%" height="100%" fill="#ffffff"/>
-<text x="80" y="28" font-size="18" font-weight="bold" fill="#1f2937">Paper account (ILS): 19,827  (-0.86%)</text>
+<text x="80" y="28" font-size="18" font-weight="bold" fill="#1f2937">Paper account (ILS): 19,629  (-1.86%)</text>
 <line x1="80" x2="870" y1="360.0" y2="360.0" stroke="#e5e7eb"/>
 <text x="72" y="364.0" font-size="12" fill="#6b7280" text-anchor="end">19,407</text>
 <line x1="80" x2="870" y1="282.5" y2="282.5" stroke="#e5e7eb"/>
@@ -12,20 +12,22 @@
 <line x1="80" x2="870" y1="50.0" y2="50.0" stroke="#e5e7eb"/>
 <text x="72" y="54.0" font-size="12" fill="#6b7280" text-anchor="end">20,221</text>
 <line x1="80" x2="870" y1="134.2" y2="134.2" stroke="#9ca3af" stroke-dasharray="5,4"/>
-<path d="M80.0,134.2 L211.7,210.2 L343.3,283.9 L475.0,195.3 L606.7,195.3 L738.3,126.1 L870.0,200.0" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<path d="M80.0,134.2 L192.9,210.2 L305.7,283.9 L418.6,195.3 L531.4,195.3 L644.3,126.1 L757.1,200.0 L870.0,275.4" fill="none" stroke="#2563eb" stroke-width="2.5"/>
 <circle cx="80.0" cy="134.2" r="4" fill="#6b7280"/>
-<circle cx="211.7" cy="210.2" r="4" fill="#dc2626"/>
-<circle cx="343.3" cy="283.9" r="4" fill="#dc2626"/>
-<circle cx="475.0" cy="195.3" r="4" fill="#16a34a"/>
-<circle cx="606.7" cy="195.3" r="4" fill="#6b7280"/>
-<circle cx="738.3" cy="126.1" r="4" fill="#16a34a"/>
-<circle cx="870.0" cy="200.0" r="4" fill="#dc2626"/>
+<circle cx="192.9" cy="210.2" r="4" fill="#dc2626"/>
+<circle cx="305.7" cy="283.9" r="4" fill="#dc2626"/>
+<circle cx="418.6" cy="195.3" r="4" fill="#16a34a"/>
+<circle cx="531.4" cy="195.3" r="4" fill="#6b7280"/>
+<circle cx="644.3" cy="126.1" r="4" fill="#16a34a"/>
+<circle cx="757.1" cy="200.0" r="4" fill="#dc2626"/>
+<circle cx="870.0" cy="275.4" r="4" fill="#dc2626"/>
 <text x="80.0" y="380" font-size="11" fill="#6b7280" text-anchor="middle">start</text>
-<text x="211.7" y="380" font-size="11" fill="#6b7280" text-anchor="middle">12-21</text>
-<text x="343.3" y="380" font-size="11" fill="#6b7280" text-anchor="middle">12-22</text>
-<text x="475.0" y="380" font-size="11" fill="#6b7280" text-anchor="middle">12-23</text>
-<text x="606.7" y="380" font-size="11" fill="#6b7280" text-anchor="middle">12-24</text>
-<text x="738.3" y="380" font-size="11" fill="#6b7280" text-anchor="middle">12-28</text>
-<text x="870.0" y="380" font-size="11" fill="#6b7280" text-anchor="middle">12-29</text>
+<text x="192.9" y="380" font-size="11" fill="#6b7280" text-anchor="middle">12-21</text>
+<text x="305.7" y="380" font-size="11" fill="#6b7280" text-anchor="middle">12-22</text>
+<text x="418.6" y="380" font-size="11" fill="#6b7280" text-anchor="middle">12-23</text>
+<text x="531.4" y="380" font-size="11" fill="#6b7280" text-anchor="middle">12-24</text>
+<text x="644.3" y="380" font-size="11" fill="#6b7280" text-anchor="middle">12-28</text>
+<text x="757.1" y="380" font-size="11" fill="#6b7280" text-anchor="middle">12-29</text>
+<text x="870.0" y="380" font-size="11" fill="#6b7280" text-anchor="middle">12-30</text>
 <text x="80" y="408" font-size="11" fill="#9ca3af">Simulated paper trading, not real money. Not financial advice.</text>
 </svg>

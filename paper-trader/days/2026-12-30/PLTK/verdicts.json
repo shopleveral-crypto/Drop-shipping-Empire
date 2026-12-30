@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-30",
+  "now_new_york": "2026-12-30 10:25",
+  "paper": true,
+  "results": [
+    {
+      "index": 1,
+      "symbol": "PLTK",
+      "side": "buy",
+      "kind": "entry",
+      "amount": "1982 shares",
+      "value_usd": 3884.72,
+      "entry_ref": 1.96,
+      "entry_ref_from": "plan",
+      "stop": 1.93,
+      "target": 2.02,
+      "risk_per_share": 0.03,
+      "max_loss": 59.46,
+      "reward_risk": 2.0,
+      "fingerprint": "830aadb5399e3e4d",
+      "verdict": "PASS",
+      "reasons": [],
+      "warnings": [],
+      "info": [
+        "entry 1.96 (the plan's entry), stop 1.93, target 2.02: risk 0.03 a share",
+        "max loss $59.46 (limit $59.48), reward:risk 2.00 (min 1)",
+        "today before this: 0 of 1 trades, $0 of $59.48 daily loss"
+      ]
+    }
+  ],
+  "pass": 1,
+  "block": 0,
+  "warnings": [],
+  "cash_after": 2063.66,
+  "today": {
+    "orders_placed": 0,
+    "entries_placed": 0,
+    "loss_at_risk": 0.0,
+    "day_trades_5d": null
+  },
+  "checked_at": "2026-12-30T21:40:55Z",
+  "orders_file": "/home/user/Drop-shipping-Empire/paper-trader/days/2026-12-30/PLTK/orders.json"
+}

@@ -1,0 +1,22 @@
+{
+  "created_by": "trader-entry",
+  "symbol": "NKLR",
+  "setup": "orb",
+  "side": "buy",
+  "date": "2026-12-30",
+  "status": "triggered",
+  "time": "9:55 AM",
+  "bar_start": "09:50",
+  "bar_index": 4,
+  "price": 2.0,
+  "level": 1.96,
+  "interval": "5m",
+  "opening_range": {
+    "high": 1.96,
+    "low": 1.87,
+    "minutes": 15
+  },
+  "source": "yahoo",
+  "checked_at": "2026-12-30T14:55:00Z",
+  "reason": "the 9:50 bar closed above the range high"
+}

@@ -1,0 +1,22 @@
+{
+  "created_by": "trader-entry",
+  "symbol": "PLTK",
+  "setup": "orb",
+  "side": "buy",
+  "date": "2026-12-30",
+  "status": "triggered",
+  "time": "10:25 AM",
+  "bar_start": "10:20",
+  "bar_index": 10,
+  "price": 1.96,
+  "level": 1.95,
+  "interval": "5m",
+  "opening_range": {
+    "high": 1.95,
+    "low": 1.92,
+    "minutes": 15
+  },
+  "source": "yahoo",
+  "checked_at": "2026-12-30T15:25:00Z",
+  "reason": "the 10:20 bar closed above the range high"
+}
