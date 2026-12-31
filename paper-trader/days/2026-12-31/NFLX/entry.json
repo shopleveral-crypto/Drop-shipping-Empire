@@ -1,0 +1,22 @@
+{
+  "created_by": "trader-entry",
+  "symbol": "NFLX",
+  "setup": "orb",
+  "side": "buy",
+  "date": "2026-12-31",
+  "status": "triggered",
+  "time": "3:10 PM",
+  "bar_start": "15:05",
+  "bar_index": 67,
+  "price": 62.26,
+  "level": 62.2,
+  "interval": "5m",
+  "opening_range": {
+    "high": 62.2,
+    "low": 61.85,
+    "minutes": 15
+  },
+  "source": "yahoo",
+  "checked_at": "2026-12-31T20:10:00Z",
+  "reason": "the 15:05 bar closed above the range high"
+}
